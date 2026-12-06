@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brick Mosaic Maker</title>
+  <meta name="description" content="Turn a photo into a brick-style or bead pattern with a limited palette. Piece counts and a printable pattern, all in your browser.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="studs" aria-hidden="true"><i style="--c:#c4281b"></i><i style="--c:#f5cd2f"></i><i style="--c:#0d69ab"></i><i style="--c:#287f46"></i></div>
+      <h1>Brick Mosaic Maker</h1>
+      <p class="lede">Photo in, pattern out. Pick a small palette, see the piece counts, and print a pattern you can build from. Everything runs in your browser.</p>
+    </div>
+  </header>
+
+  <main class="wrap layout no-print">
+    <aside class="panel">
+      <h2>1. Photo</h2>
+      <label class="drop" id="drop"><input type="file" id="file" accept="image/*"><span><strong>Choose a photo</strong> or drop one here</span></label>
+      <div class="samples" id="samples"><span>Or try a sample:</span>
+        <button type="button" data-src="samples/sample_alien.png">Cowboy alien</button>
+        <button type="button" data-src="samples/sample_planet.png">Ringed planet</button>
+        <button type="button" data-src="samples/sample_mesa.png">Desert sunset</button>
+      </div>
+
+      <h2>2. Style</h2>
+      <div class="seg" role="radiogroup" aria-label="Piece style">
+        <label><input type="radio" name="kind" value="brick" checked><span>Brick studs</span></label>
+        <label><input type="radio" name="kind" value="bead"><span>Fuse beads</span></label>
+      </div>
+      <label class="row"><span>Width in pieces <b id="colsOut">48</b></span><input type="range" id="cols" min="16" max="96" value="48"></label>
+      <p class="hint" id="gridInfo"></p>
+      <label class="check"><input type="checkbox" id="square"> Crop to a square</label>
+
+      <h2>3. Colors</h2>
+      <label class="row"><span>Palette</span><select id="palette"></select></label>
+      <label class="row"><span>Max colors <b id="maxOut">12</b></span><input type="range" id="maxColors" min="2" max="24" value="12"></label>
+      <label class="row"><span>Saturation <b id="satOut">120</b>%</span><input type="range" id="sat" min="50" max="200" value="120"></label>
+      <label class="row"><span>Contrast <b id="conOut">110</b>%</span><input type="range" id="con" min="60" max="160" value="110"></label>
+      <label class="check"><input type="checkbox" id="dither"> Dither (adds texture, uses more pieces to mix)</label>
+    </aside>
+
+    <section class="stage">
+      <div class="canvaswrap"><canvas id="preview" width="600" height="600" aria-label="Pattern preview"></canvas></div>
+      <p class="empty" id="empty">Choose a photo or a sample to begin.</p>
+    </section>
+  </main>
+
+  <section class="wrap results no-print" id="results" hidden>
+    <div class="cards">
+      <article class="card"><h3>Pieces</h3><p class="big" id="sTotal">0</p><p class="sub" id="sColors"></p></article>
+      <article class="card"><h3>Finished size</h3><p class="big" id="sSize">0</p><p class="sub" id="sSizeIn"></p></article>
+      <article class="card"><h3 id="boardTitle">Baseplates</h3><p class="big" id="sBoards">0</p><p class="sub" id="sBoardsNote"></p></article>
+    </div>
+    <article class="card">
+      <h3>Piece counts</h3>
+      <table id="countTable"></table>
+      <div class="buttons">
+        <button type="button" id="dlPng" class="primary">Preview PNG</button>
+        <button type="button" id="dlPattern">Pattern CSV</button>
+        <button type="button" id="dlCounts">Counts CSV</button>
+        <button type="button" id="printBtn">Print pattern</button>
+      </div>
+    </article>
+  </section>
+
+  <section class="wrap pattern" id="patternWrap" hidden>
+    <h2 class="no-print">Printable pattern</h2>
+    <p class="hint no-print">Each page shows a 16 × 16 section with row and column numbers. Use Print pattern above, or your browser's print command.</p>
+    <div id="patternPages"></div>
+  </section>
+
+  <footer class="wrap foot no-print">
+    <p>Samples are original drawings. Color names are generic, and this project is not affiliated with LEGO, Perler or any toy brand. <a href="https://github.com/Bigo47025/brick-mosaic-maker">Source code</a> · MIT license.</p>
+  </footer>
+
+  <script src="bricks.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
