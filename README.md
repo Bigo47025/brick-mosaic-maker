@@ -120,4 +120,4 @@ Color names are generic. This is an independent project and is not affiliated wi
 
 Released under the [MIT License](LICENSE).
 
-MIT. See [LICENSE](LICENSE).
+See [LICENSE](LICENSE).
